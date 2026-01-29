@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Plaza Shopping Mall</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23667eea" width="1200" height="600"/><path fill="%23764ba2" opacity="0.3" d="M0,300 Q300,200 600,300 T1200,300 L1200,600 L0,600 Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Promotions Section */
+        .promotions {
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #667eea;
+        }
+
+        .promo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .promo-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .promo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+
+        .promo-image {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .promo-content {
+            padding: 1.5rem;
+        }
+
+        .promo-content h3 {
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .promo-content p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .promo-badge {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        /* Store Directory */
+        .stores {
+            background: white;
+        }
+
+        .store-categories {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 10px 25px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .store-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .store-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .store-card:hover {
+            background: #667eea;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .store-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .store-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .store-floor {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Hours & Contact */
+        .info-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-card ul {
+            list-style: none;
+        }
+
+        .info-card li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .info-card li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #667eea;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">🏬 Grand Plaza</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#promotions">Promotions</a></li>
+                <li><a href="#stores">Stores</a></li>
+                <li><a href="#info">Info</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Welcome to Grand Plaza</h1>
+            <p>Your Ultimate Shopping Destination</p>
+            <a href="#stores" class="btn">Explore Stores</a>
+        </div>
+    </section>
+
+    <!-- Promotions Section -->
+    <section class="promotions" id="promotions">
+        <div class="container">
+            <h2 class="section-title">Current Promotions</h2>
+            <div class="promo-grid">
+                <div class="promo-card">
+                    <div class="promo-image">🎉</div>
+                    <div class="promo-content">
+                        <span class="promo-badge">50% OFF</span>
+                        <h3>Weekend Sale</h3>
+                        <p>Enjoy up to 50% off on fashion items this weekend!</p>
+                        <small>Valid until Sunday</small>
+                    </div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-image">🍕</div>
+                    <div class="promo-content">
+                        <span class="promo-badge">BUY 1 GET 1</span>
+                        <h3>Food Court Special</h3>
+                        <p>Buy one, get one free at participating restaurants</p>
+                        <small>All week long</small>
+                    </div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-image">🎮</div>
+                    <div class="promo-content">
+                        <span class="promo-badge">NEW</span>
+                        <h3>Electronics Launch</h3>
+                        <p>Be the first to get the latest gadgets and tech</p>
+                        <small>Launch event Saturday</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Store Directory -->
+    <section class="stores" id="stores">
+        <div class="container">
+            <h2 class="section-title">Store Directory</h2>
+            <div class="store-categories">
+                <button class="category-btn active" onclick="filterStores('all')">All</button>
+                <button class="category-btn" onclick="filterStores('fashion')">Fashion</button>
+                <button class="category-btn" onclick="filterStores('food')">Food</button>
+                <button class="category-btn" onclick="filterStores('electronics')">Electronics</button>
+                <button class="category-btn" onclick="filterStores('entertainment')">Entertainment</button>
+            </div>
+            <div class="store-grid" id="storeGrid">
+                <div class="store-card" data-category="fashion">
+                    <div class="store-icon">👔</div>
+                    <h3>Fashion Central</h3>
+                    <p class="store-floor">Floor 2</p>
+                </div>
+                <div class="store-card" data-category="fashion">
+                    <div class="store-icon">👗</div>
+                    <h3>Style Hub</h3>
+                    <p class="store-floor">Floor 2</p>
+                </div>
+                <div class="store-card" data-category="electronics">
+                    <div class="store-icon">📱</div>
+                    <h3>Tech World</h3>
+                    <p class="store-floor">Floor 3</p>
+                </div>
+                <div class="store-card" data-category="electronics">
+                    <div class="store-icon">💻</div>
+                    <h3>Gadget Galaxy</h3>
+                    <p class="store-floor">Floor 3</p>
+                </div>
+                <div class="store-card" data-category="food">
+                    <div class="store-icon">🍔</div>
+                    <h3>Burger Palace</h3>
+                    <p class="store-floor">Food Court - Floor 4</p>
+                </div>
+                <div class="store-card" data-category="food">
+                    <div class="store-icon">🍕</div>
+                    <h3>Pizza Paradise</h3>
+                    <p class="store-floor">Food Court - Floor 4</p>
+                </div>
+                <div class="store-card" data-category="food">
+                    <div class="store-icon">🍜</div>
+                    <h3>Asian Cuisine</h3>
+                    <p class="store-floor">Food Court - Floor 4</p>
+                </div>
+                <div class="store-card" data-category="entertainment">
+                    <div class="store-icon">🎬</div>
+                    <h3>Cinema Complex</h3>
+                    <p class="store-floor">Floor 5</p>
+                </div>
+                <div class="store-card" data-category="entertainment">
+                    <div class="store-icon">🎮</div>
+                    <h3>Game Zone</h3>
+                    <p class="store-floor">Floor 5</p>
+                </div>
+                <div class="store-card" data-category="fashion">
+                    <div class="store-icon">👟</div>
+                    <h3>Sneaker Street</h3>
+                    <p class="store-floor">Floor 1</p>
+                </div>
+                <div class="store-card" data-category="fashion">
+                    <div class="store-icon">💄</div>
+                    <h3>Beauty Boutique</h3>
+                    <p class="store-floor">Floor 2</p>
+                </div>
+                <div class="store-card" data-category="entertainment">
+                    <div class="store-icon">📚</div>
+                    <h3>Book Haven</h3>
+                    <p class="store-floor">Floor 3</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="info-section" id="info">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Visit Us</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>🕒 Opening Hours</h3>
+                    <ul>
+                        <li>Monday - Thursday: 10:00 AM - 9:00 PM</li>
+                        <li>Friday - Saturday: 10:00 AM - 10:00 PM</li>
+                        <li>Sunday: 11:00 AM - 8:00 PM</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>📍 Location</h3>
+                    <ul>
+                        <li>123 Shopping Street</li>
+                        <li>City Center, State 12345</li>
+                        <li>Phone: (555) 123-4567</li>
+                        <li>Email: info@grandplaza.com</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>🚗 Parking & Services</h3>
+                    <ul>
+                        <li>Free parking for 3 hours</li>
+                        <li>Valet service available</li>
+                        <li>Free WiFi throughout</li>
+                        <li>Kids play area on Floor 4</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Grand Plaza Shopping Mall. All rights reserved.</p>
+        <div class="social-links">
+            <a href="#" title="Facebook">📘</a>
+            <a href="#" title="Instagram">📷</a>
+            <a href="#" title="Twitter">🐦</a>
+            <a href="#" title="YouTube">📹</a>
+        </div>
+    </footer>
+
+    <script>
+        // Store filtering functionality
+        function filterStores(category) {
+            const stores = document.querySelectorAll('.store-card');
+            const buttons = document.querySelectorAll('.category-btn');
+            
+            // Update active button
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Filter stores
+            stores.forEach(store => {
+                if (category === 'all' || store.dataset.category === category) {
+                    store.style.display = 'block';
+                } else {
+                    store.style.display = 'none';
+                }
+            });
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
